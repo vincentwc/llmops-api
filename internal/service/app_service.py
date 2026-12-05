@@ -24,3 +24,7 @@ class AppService:
 
         # 4. 返回实体类
         return app
+
+    def get_app(self, id: uuid.UUID) -> App:
+        app = self.db.session.query(App).get(id)
+        return app
