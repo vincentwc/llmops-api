@@ -1,8 +1,10 @@
 import os
 
-from flask import request
+from flask import request, jsonify
 from openai import OpenAI
 from internal.schema.app_schema import CompletionReq
+from pkg.response import Response
+from pkg.response import HttpCode
 
 
 class AppHandler:
@@ -32,7 +34,8 @@ class AppHandler:
 
         content = response.choices[0].message.content
 
-        return content
+        resp = Response(code=HttpCode.SUCCESS, message="", data={"content": content})
+        return jsonify(resp), 200
 
     def ping(self):
         return {"ping": "pong"}
