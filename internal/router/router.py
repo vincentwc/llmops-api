@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 @inject
 @dataclass
-class Router:
+class  Router:
     """路由"""
     app_handler: AppHandler
 
