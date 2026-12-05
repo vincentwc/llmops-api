@@ -27,6 +27,14 @@ class AppHandler:
         app = self.app_service.get_app(id)
         return success_message(f"应用已经成功获取，名字是{app.name}")
 
+    def update_app(self, id: uuid.UUID):
+        app = self.app_service.update_app(id)
+        return success_message(f"应用已经成功修改,修改的名字是{app.name}")
+
+    def delete_app(self, id: uuid.UUID):
+        app = self.app_service.delete_app(id)
+        return success_message(f"应用已经成功删除,删除的名字是{app.name}")
+
     def completion(self):
         """聊天接口"""
         # 1. 提取从接口中获取到输入,POST
