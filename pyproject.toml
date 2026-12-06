@@ -15,6 +15,7 @@ dependencies = [
     "injector>=0.24.0",
     "langchain>=1.5.2",
     "langchain-community>=0.4.2",
+    "langchain-openai>=1.8.7",
     "psycopg2-binary>=2.9.13",
     "pydantic-settings>=2.15.0",
     "pytest>=9.2.0",
