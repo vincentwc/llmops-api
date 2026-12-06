@@ -1,5 +1,5 @@
-from flask_sqlalchemy import SQLAlchemy
 from injector import Module, Binder
+from pkg.sqlalchemy import SQLAlchemy
 
 from internal.extension.database_extension import db
 
