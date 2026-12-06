@@ -3,12 +3,14 @@ import uuid
 from dataclasses import dataclass
 
 from injector import inject
-from openai import OpenAI
 
 from internal.exception import FailException
 from internal.schema.app_schema import CompletionReq
 from pkg.response import success_json, success_message, validate_error_json
 from internal.service import AppService
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+from langchain_core.output_parsers import StrOutputParser
 
 
 @inject
@@ -43,21 +45,30 @@ class AppHandler:
             return validate_error_json(req.errors)
 
         # query = request.json.get("query")
+        prompt = ChatPromptTemplate.from_template("{query}")
+
         # 2. 构建openai客户端，并发起请求
-        client = OpenAI(
+        llm = ChatOpenAI(
             api_key=os.getenv("OPENAI_API_KEY"),
+            model=os.getenv("OPENAI_MODEL"),
             base_url=os.getenv("OPENAI_BASE_URL"),
         )
         # 3. 得到请求响应，然后将openai的响应传递给前端
-        response = client.chat.completions.create(
-            model=os.getenv("OPENAI_MODEL"),
-            messages=[
-                {"role": "system", "content": "你是openai聊天机器人，请根据用户输入回复对应信息"},
-                {"role": "user", "content": req.query.data},
-            ],
-        )
+        ai_message = llm.invoke(prompt.invoke({"query": req.query.data}))
 
-        content = response.choices[0].message.content
+        parser = StrOutputParser()
+
+        # 4. 解析响应内容
+        content = parser.invoke(ai_message)
+
+        # response = client.chat.completions.create(
+        #     messages=[
+        #         {"role": "system", "content": "你是openai聊天机器人，请根据用户输入回复对应信息"},
+        #         {"role": "user", "content": req.query.data},
+        #     ],
+        # )
+        #
+        # content = response.choices[0].message.content
 
         return success_json(content)
 
